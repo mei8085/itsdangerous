@@ -13,5 +13,6 @@ from .signer import NoneAlgorithm as NoneAlgorithm
 from .signer import Signer as Signer
 from .timed import TimedSerializer as TimedSerializer
 from .timed import TimestampSigner as TimestampSigner
+from .url_safe import DEFAULT_MAX_SIZE as DEFAULT_MAX_SIZE
 from .url_safe import URLSafeSerializer as URLSafeSerializer
 from .url_safe import URLSafeTimedSerializer as URLSafeTimedSerializer

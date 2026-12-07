@@ -5,6 +5,17 @@ Unreleased
 
 -   Drop support for Python 3.8 and 3.9.
 -   Remove previously deprecated code.
+-   ``URLSafeSerializer`` and ``URLSafeTimedSerializer`` limit how large a
+    compressed payload may decompress to when reading, preventing a small
+    compressed token from expanding into a much larger amount of memory (a
+    "decompression bomb"). The limit is configurable with the new
+    ``max_size`` parameter and the ``default_max_size`` class attribute,
+    defaulting to ``DEFAULT_MAX_SIZE`` (1 MB). A payload that exceeds the
+    limit raises :exc:`~itsdangerous.exc.BadPayload`; when using
+    ``loads_unsafe`` it is reported as ``(False, None)`` without raising.
+    Pass ``max_size=None`` to disable the limit. Decompression is streamed,
+    so reading no longer allocates memory proportional to the compression
+    ratio.
 
 
 Version 2.2.0
